@@ -14,6 +14,14 @@ MMM-ControlCenter is a companion module for [MagicMirror²](https://docs.magicmi
 ## Installation
 
 1. Copy this folder into your `modules` directory (e.g. `~/MagicMirror/modules/MMM-ControlCenter`), or clone it into its own repository and use `git clone` to pull it into `modules/`.
+
+```sh
+cd ~/MagicMirror/modules
+git clone git clone https://github.com/qfixit/MMM-ControlCenter
+cd MMM-ControlCenter
+npm ci --omit=dev
+```
+
 2. Add the module to your `config.js`. Hiding it from the mirror UI is recommended:
 
 ```js
