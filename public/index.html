@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MMM-ControlCenter</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div id="app">
+	<header class="app-header">
+		<div>
+			<h1>MagicMirror Control Center</h1>
+			<p>Drag modules directly on top of the live preview, tweak settings, install new modules, and save everything back to <code>config.js</code>.</p>
+		</div>
+		<div class="header-actions">
+			<button id="refresh-state" class="ghost">Reset Changes</button>
+			<button id="save-layout" class="primary">Save &amp; Restart Later</button>
+			<button id="save-restart" class="primary">Save &amp; Restart Now</button>
+		</div>
+	</header>
+
+		<div id="banner" role="status" aria-live="polite"></div>
+
+		<main class="app-grid">
+			<section class="panel preview-panel">
+				<div class="panel-header">
+					<h2>Live Preview</h2>
+					<button id="open-mirror" class="ghost">Open Mirror View</button>
+				</div>
+				<p class="description">Drag cards within the overlay to reposition modules. Changes stay local until you hit save.</p>
+			<div class="preview-stage" id="preview-stage">
+				<iframe id="mirror-frame" src="/" title="MagicMirror preview" loading="lazy"></iframe>
+				<div id="preview-overlay" class="preview-overlay" aria-live="polite"></div>
+			</div>
+				<div class="legend">
+					<span>Tip: Hold modules in the “Drawer” below to temporarily hide them.</span>
+					<button id="add-module" class="ghost">Add Module</button>
+				</div>
+			</section>
+
+			<section class="panel inspector-panel" id="inspector">
+				<div class="panel-header">
+					<h2>Module Inspector</h2>
+				</div>
+				<p class="description">Select a module chip to edit its core fields and config options.</p>
+				<form id="module-form">
+					<label>
+						<span>Module Name</span>
+						<select id="module-name" required></select>
+					</label>
+					<label>
+						<span>Header</span>
+						<input type="text" id="module-header" placeholder="Optional header">
+					</label>
+					<label>
+						<span>Custom Classes</span>
+						<input type="text" id="module-classes" placeholder="e.g. large bright">
+					</label>
+					<label>
+						<span>Position</span>
+						<select id="module-position"></select>
+					</label>
+					<label class="checkbox">
+						<input type="checkbox" id="module-disabled">
+						<span>Disable module (keeps config but hides it)</span>
+					</label>
+					<div class="form-actions">
+						<button type="button" id="delete-module" class="danger ghost">Remove Module</button>
+						<button type="submit" class="primary">Apply Edits</button>
+					</div>
+				</form>
+
+				<form id="general-form" class="general-form">
+					<h3>General Settings</h3>
+					<div class="general-grid">
+						<label>
+							<span>Language</span>
+							<input type="text" id="general-language" placeholder="en">
+						</label>
+						<label>
+							<span>Locale</span>
+							<input type="text" id="general-locale" placeholder="en-US">
+						</label>
+						<label>
+							<span>Units</span>
+							<select id="general-units">
+								<option value="metric">Metric (°C)</option>
+								<option value="imperial">Imperial (°F)</option>
+							</select>
+						</label>
+						<label>
+							<span>Time Format</span>
+							<select id="general-timeformat">
+								<option value="24">24 hour</option>
+								<option value="12">12 hour</option>
+							</select>
+						</label>
+						<label>
+							<span>Zoom</span>
+							<input type="number" id="general-zoom" min="0.5" max="2" step="0.1">
+						</label>
+					</div>
+					<button type="submit" class="ghost">Apply General Settings</button>
+				</form>
+
+				<section id="config-editor" class="config-editor">
+					<h3>Module Config</h3>
+					<p id="config-hint" class="description muted"></p>
+					<div id="config-fields" class="config-fields"></div>
+					<div class="config-actions">
+						<button type="button" id="add-config-field" class="ghost">Add Field</button>
+						<button type="button" id="toggle-raw" class="ghost">View Raw JSON</button>
+					</div>
+					<div id="raw-config" class="raw-config hidden">
+						<textarea id="module-config" rows="10" spellcheck="false" placeholder='{ "option": "value" }'></textarea>
+					</div>
+				</section>
+			</section>
+		</main>
+
+		<section class="panel modules-panel">
+			<div class="panel-header">
+				<h2>Module Drawer &amp; Catalog</h2>
+			</div>
+			<p class="description">Drag chips from the drawer onto the preview overlay. Use the catalog to spawn new instances.</p>
+			<div id="drawer" class="drawer" aria-live="polite"></div>
+
+			<div class="catalog-grid">
+				<div>
+					<h3>Installed Modules</h3>
+					<ul id="module-catalog" class="module-catalog"></ul>
+				</div>
+				<div class="installers">
+					<div class="installer">
+						<h3>Install from Git</h3>
+						<form id="install-form">
+							<label>
+								<span>Repository URL</span>
+								<input type="url" id="repo-url" placeholder="https://github.com/..." required>
+							</label>
+							<label>
+								<span>Folder Name (optional)</span>
+								<input type="text" id="repo-folder" placeholder="Defaults to repo name">
+							</label>
+							<button type="submit">Install Module</button>
+						</form>
+					</div>
+					<div class="installer">
+						<h3>Create from MMM-Template</h3>
+						<form id="scaffold-form">
+							<label>
+								<span>Module Name</span>
+								<input type="text" id="scaffold-name" placeholder="MMM-MyModule" required>
+							</label>
+							<label>
+								<span>Template Path (optional)</span>
+								<input type="text" id="scaffold-path" placeholder="/path/to/MMM-Template">
+							</label>
+							<button type="submit">Create Module</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "mmm-controlcenter",
+  "version": "0.3.0",
+  "description": "Drag-and-drop admin UI with module installer for MagicMirror².",
+  "main": "MMM-ControlCenter.js",
+  "keywords": [
+    "magicmirror",
+    "module",
+    "admin",
+    "dashboard"
+  ],
+  "author": "MagicMirror Builder",
+  "license": "MIT"
+}
